@@ -1,0 +1,25 @@
+{
+  "total": 2,
+  "jobs": [
+    {
+      "id": "moka-001",
+      "title": "日常实习-出行策略与交通仿真算法",
+      "status": "open",
+      "locations": [{ "city": "上海", "province": "上海" }],
+      "minSalary": 0,
+      "maxSalary": 0,
+      "openedAt": "2026-12-20T08:00:00Z",
+      "updatedAt": "2026-12-27T08:00:00Z",
+      "description": "<p>负责网约车调度优化与 SUMO 交通仿真建模，熟悉 Python 与运筹优化。</p>"
+    },
+    {
+      "id": "moka-stale",
+      "title": "2024届过期实习生",
+      "status": "open",
+      "locations": [{ "city": "北京" }],
+      "openedAt": "2024-03-01T00:00:00Z",
+      "updatedAt": "2024-04-01T00:00:00Z",
+      "description": "<p>旧岗位</p>"
+    }
+  ]
+}

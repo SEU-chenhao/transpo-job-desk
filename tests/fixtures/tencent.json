@@ -1,0 +1,26 @@
+{
+  "Code": 200,
+  "Data": {
+    "Count": 2,
+    "Posts": [
+      {
+        "PostId": "tx-001",
+        "RecruitPostName": "智慧交通仿真算法工程师",
+        "LocationName": "深圳",
+        "BGName": "CSIG",
+        "LastUpdateTime": "2026-12-26",
+        "Responsibility": "参与城市交通信号配时优化与数字孪生仿真。",
+        "PostURL": "https://careers.tencent.com/jobdesc.html?postId=tx-001"
+      },
+      {
+        "PostId": "tx-002",
+        "RecruitPostName": "游戏美术实习生",
+        "LocationName": "深圳",
+        "BGName": "IEG",
+        "LastUpdateTime": "2026-12-26",
+        "Responsibility": "角色原画设计。",
+        "PostURL": "https://careers.tencent.com/jobdesc.html?postId=tx-002"
+      }
+    ]
+  }
+}

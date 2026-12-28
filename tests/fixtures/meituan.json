@@ -1,0 +1,21 @@
+{
+  "data": {
+    "list": [
+      {
+        "jobUnionId": "mt-101",
+        "name": "即时配送路径规划实习生",
+        "jobType": 2,
+        "cityList": [{ "name": "上海" }],
+        "refreshTime": 1798329600000,
+        "departmentName": "核心本地商业/配送技术"
+      },
+      {
+        "jobUnionId": "mt-102",
+        "name": "高级Java工程师（社招）",
+        "jobType": 1,
+        "cityList": [{ "name": "北京" }],
+        "refreshTime": 1798329600000
+      }
+    ]
+  }
+}

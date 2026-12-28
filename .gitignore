@@ -1,0 +1,27 @@
+# Personal & runtime data (never commit!)
+data/
+state/
+notes/
+.env
+*.db
+*.db-journal
+*.sqlite
+*.jsonl
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp

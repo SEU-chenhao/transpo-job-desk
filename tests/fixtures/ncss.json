@@ -1,0 +1,30 @@
+{
+  "flag": true,
+  "data": {
+    "list": [
+      {
+        "jobId": "ncss-001",
+        "jobName": "交通规划工程师（暑期实习）",
+        "recName": "苏交科集团股份有限公司",
+        "areaCodeName": "南京市",
+        "lowMonthPay": 4,
+        "highMonthPay": 6,
+        "recProperty": "国有企业",
+        "recruitType": "0",
+        "degreeName": "硕士研究生",
+        "publishDate": "2026-12-27"
+      },
+      {
+        "jobId": "ncss-002",
+        "jobName": "财富规划师",
+        "recName": "某证券股份有限公司",
+        "areaCodeName": "上海市",
+        "lowMonthPay": 10,
+        "highMonthPay": 20,
+        "recProperty": "国有企业",
+        "recruitType": "0",
+        "degreeName": "本科"
+      }
+    ]
+  }
+}

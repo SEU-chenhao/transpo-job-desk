@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "ncss": {
+    "enabled": true,
+    "label": "国家大学生就业服务平台 (24365)",
+    "keywords": [
+      "交通",
+      "轨道",
+      "规划",
+      "物流",
+      "自动驾驶",
+      "智能网联",
+      "出行",
+      "供应链"
+    ],
+    "sweeps": [
+      { "property": "国有企业", "pages": 2 },
+      { "property": "机关/事业单位/非营利机构", "pages": 1 },
+      { "property": "", "pages": 1 }
+    ],
+    "page_size": 20
+  },
+  "moka": {
+    "enabled": true,
+    "label": "Moka 官网直连（出行/物流/智驾）",
+    "max_pages": 3,
+    "page_size": 50,
+    "max_age_days": 180,
+    "tenants": [
+      {
+        "orgId": "didiglobal",
+        "label": "滴滴",
+        "homeUrl": "https://app.mokahr.com/campus_apply/didiglobal",
+        "track": "smart_mobility",
+        "filter_relevant": false,
+        "source": "2026-12-28 实测 API 可用（校招/实习）"
+      },
+      {
+        "orgId": "deeproute",
+        "label": "元戎启行",
+        "homeUrl": "https://app.mokahr.com/campus_apply/deeproute",
+        "track": "smart_mobility",
+        "filter_relevant": false,
+        "source": "自动驾驶领域，job-desk 实测验证"
+      },
+      {
+        "orgId": "sto",
+        "label": "申通快递",
+        "homeUrl": "https://app.mokahr.com/campus_apply/sto",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "物流供应链方向，job-desk 实测验证"
+      },
+      {
+        "orgId": "geely",
+        "label": "吉利汽车",
+        "homeUrl": "https://app.mokahr.com/campus_apply/geely",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "2026-12-28 实测 API 可用（需过滤生产/质量杂岗）"
+      },
+      {
+        "orgId": "semidrive",
+        "label": "芯驰科技",
+        "homeUrl": "https://app.mokahr.com/campus_apply/semidrive",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "车规芯片方向，job-desk 实测验证"
+      },
+      {
+        "orgId": "dahua",
+        "label": "大华股份",
+        "homeUrl": "https://app.mokahr.com/campus_apply/dahua",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "智慧交通/视觉感知方向，job-desk 实测验证"
+      },
+      {
+        "orgId": "dji",
+        "label": "大疆",
+        "homeUrl": "https://app.mokahr.com/campus_apply/dji",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "机器人/无人机/空间智能方向，job-desk 实测验证"
+      },
+      {
+        "orgId": "zte",
+        "label": "中兴通讯",
+        "homeUrl": "https://app.mokahr.com/campus_apply/zte",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "车联网/通信基础设施，job-desk 实测验证"
+      },
+      {
+        "orgId": "antgroup",
+        "label": "蚂蚁集团",
+        "homeUrl": "https://app.mokahr.com/campus_apply/antgroup",
+        "track": "smart_mobility",
+        "filter_relevant": true,
+        "source": "运筹优化/数据策略方向，job-desk 实测验证"
+      }
+    ]
+  },
+  "meituan": {
+    "enabled": true,
+    "label": "美团招聘官网（实习通道）",
+    "keywords": [
+      "交通实习",
+      "物流实习",
+      "供应链实习",
+      "地图实习",
+      "运筹实习",
+      "策略实习",
+      "数据实习"
+    ],
+    "page_size": 20
+  },
+  "tencent": {
+    "enabled": true,
+    "label": "腾讯招聘官网（智慧交通/地图/出行）",
+    "keywords": [
+      "交通",
+      "地图",
+      "出行",
+      "自动驾驶",
+      "实习"
+    ],
+    "pages": 2,
+    "page_size": 50
+  },
+  "beisen": {
+    "enabled": true,
+    "label": "北森校招（多租户可配置）",
+    "page_size": 50,
+    "max_pages": 3,
+    "tenants": [
+      {
+        "subdomain": "beisen",
+        "portalId": "3721f8ce-6338-4330-95ab-546375f803e6",
+        "label": "北森（示例租户）",
+        "homeUrl": "https://beisen.zhiye.com/campus",
+        "track": "general",
+        "enabled": false,
+        "note": "示例配置。如目标设计院/交投/车企使用北森 *.zhiye.com，从网页源码提取 portalId 填入并设 enabled: true 即可。"
+      }
+    ]
+  },
+  "watchlist": [
+    {
+      "category": "东大校内与权威平台",
+      "items": [
+        { "name": "东南大学就业信息网 (91job)", "url": "https://seu.91job.org.cn/", "note": "宣讲会、双选会、设计院/交投/重点单位定向招聘（校内认证）" },
+        { "name": "国家大学生就业服务平台 (24365)", "url": "https://job.ncss.cn/", "note": "教育部官方平台，央国企/事业单位/实习（已自动抓取）" },
+        { "name": "国聘网", "url": "https://www.iguopin.com/", "note": "国资委指导，央企国企秋招/春招/实习权威入口" },
+        { "name": "东南大学交通学院官网", "url": "https://tc.seu.edu.cn/", "note": "学院通知、校企联合实习与科研合作渠道" }
+      ]
+    },
+    {
+      "category": "规划设计院 / 科研院所",
+      "items": [
+        { "name": "中国城市规划设计研究院（中规院）", "url": "https://www.caupd.com/", "note": "城市交通与综合规划顶尖院所" },
+        { "name": "苏交科集团 (JSTI)", "url": "https://www.jsti.com/", "note": "总部南京，东大校友密集，交通规划/设计/智慧交通" },
+        { "name": "华设设计集团 (CADG)", "url": "https://www.cadg.com/", "note": "总部南京，交通规划/综合设计/数字化" },
+        { "name": "深圳市城市交通规划设计研究中心（深城交）", "url": "https://www.sutpc.com/", "note": "智慧交通/规划/数字化龙头，校招与实习口碑好" },
+        { "name": "交通运输部规划研究院", "url": "https://www.tpri.org.cn/", "note": "部属科研院所，政策与综合规划" },
+        { "name": "交通运输部公路科学研究院", "url": "https://www.rioh.cn/", "note": "公路/智能交通科研院所" },
+        { "name": "上海市政工程设计研究总院", "url": "https://www.smedi.com/", "note": "长三角市政与交通设计强院" },
+        { "name": "江苏省交通规划设计院 / 江苏交控", "url": "https://www.jchc.cn/", "note": "江苏高速公路与综合交通核心平台" }
+      ]
+    },
+    {
+      "category": "央国企 / 轨交 / 地铁",
+      "items": [
+        { "name": "中国交通建设集团（中交集团）", "url": "https://www.ccccltd.cn/", "note": "综合交通基础设施央企" },
+        { "name": "中国中铁（CREC）", "url": "https://www.crec.cn/", "note": "铁路/轨交/设计院（铁一院~铁五院等）" },
+        { "name": "中国铁建（CRCC）", "url": "https://www.crcc.cn/", "note": "铁路/城轨/工程设计咨询" },
+        { "name": "南京地铁集团", "url": "https://www.njmetro.com.cn/", "note": "南京本地轨交运营/规划/建设" },
+        { "name": "上海申通地铁集团", "url": "https://www.shmetro.com/", "note": "长三角轨交运营与线网研究" },
+        { "name": "中国铁路人才招聘网", "url": "https://rczp.china-railway.com.cn/", "note": "全国铁路局及国铁集团官方招聘唯一入口" },
+        { "name": "江苏省港口集团", "url": "https://www.jsportsgroup.com/", "note": "江苏航运与港口物流国企" }
+      ]
+    },
+    {
+      "category": "智慧交通 / 出行 / 地图 / 物流",
+      "items": [
+        { "name": "滴滴招聘（已自动抓取）", "url": "https://app.mokahr.com/campus_apply/didiglobal", "note": "出行策略、地图算法、运筹优化、交通数据" },
+        { "name": "高德地图（阿里招聘）", "url": "https://talent.alibaba.com/", "note": "导航/交通路况/智慧出行/时空数据" },
+        { "name": "百度校园招聘（Apollo / 百度地图）", "url": "https://talent.baidu.com/", "note": "智能网联、车路协同、自动驾驶、地图" },
+        { "name": "美团招聘（已自动抓取实习）", "url": "https://zhaopin.meituan.com/", "note": "即时配送、无人车、运筹调度、地图策略" },
+        { "name": "顺丰校园招聘", "url": "https://campus.sf-express.com/", "note": "智慧物流、供应链规划、运筹算法" },
+        { "name": "京东物流（京东校园招聘）", "url": "https://campus.jd.com/", "note": "物流规划、供应链优化、智能配送" },
+        { "name": "菜鸟网络招聘", "url": "https://talent.cainiao.com/", "note": "全球物流网络规划、算法与策略" }
+      ]
+    },
+    {
+      "category": "智能网联 / 车企 / 自动驾驶",
+      "items": [
+        { "name": "华为招聘（智能汽车解决方案 BU）", "url": "https://career.huawei.com/", "note": "智驾、车路协同、算法与系统工程" },
+        { "name": "小马智行 (Pony.ai)", "url": "https://www.pony.ai/", "note": "L4 自动驾驶算法、仿真与产品" },
+        { "name": "元戎启行（已自动抓取）", "url": "https://app.mokahr.com/campus_apply/deeproute", "note": "自动驾驶规划决策/仿真/产品" },
+        { "name": "比亚迪校园招聘", "url": "https://job.byd.com/", "note": "新能源整车、智能驾驶、轨道云轨" },
+        { "name": "蔚来校园招聘", "url": "https://campus.nio.com/", "note": "智能驾驶、换电网络规划、数据策略" },
+        { "name": "理想汽车校园招聘", "url": "https://www.lixiang.com/employ/", "note": "自动驾驶、空间智能、供应链" },
+        { "name": "吉利汽车（已自动抓取）", "url": "https://app.mokahr.com/campus_apply/geely", "note": "整车智驾、出行生态、供应链" }
+      ]
+    }
+  ]
+}

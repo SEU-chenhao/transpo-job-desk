@@ -12,6 +12,7 @@ from transpo_desk.core.classifier import classify_and_score, load_profile
 from transpo_desk.core.digest import build_daily_digest
 from transpo_desk.core.importer import smart_import
 from transpo_desk.core.model import JobLead, make_lead_key
+from transpo_desk.core.site_builder import build_static_site
 from transpo_desk.notify.push import configured_channels, push_all
 from transpo_desk.server import serve
 from transpo_desk.sources.registry import run_scan
@@ -292,6 +293,17 @@ def _cmd_demo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_build_site(args: argparse.Namespace) -> int:
+    data_dir = Path(args.data_dir)
+    out_dir = Path(args.out)
+    res = build_static_site(data_dir, out_dir, site_url=args.site_url)
+    st = res["stats"]
+    print(
+        f"静态网页已生成：{res['out_dir']}（共 {st['total_jobs']} 条，实习 {st['intern_jobs']} 条，今日新增 {st['new_today']} 条）"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="transpo_desk",
@@ -333,6 +345,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_demo = sub.add_parser("demo", help="向指定数据目录写入示例数据（便于预览体验）")
     p_demo.add_argument("--data-dir", default=str(DEFAULT_DATA_DIR))
     p_demo.set_defaults(func=_cmd_demo)
+
+    p_site = sub.add_parser("build-site", help="生成可部署到 GitHub Pages 的纯静态在线网页")
+    p_site.add_argument("--data-dir", default=str(DEFAULT_DATA_DIR))
+    p_site.add_argument("--out", default="_site")
+    p_site.add_argument("--site-url", default="")
+    p_site.set_defaults(func=_cmd_build_site)
 
     return parser
 

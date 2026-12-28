@@ -39,8 +39,16 @@ class TestDigestAndPush(unittest.TestCase):
             },
         }
         health = [{"id": "ncss", "label": "NCSS", "ok": False, "count": 0, "consecutive_failures": 2, "error": "timeout"}]
-        title, md = build_daily_digest(leads, new_keys={"k1", "k2", "k3"}, apps=apps, health_summary=health, today=date(2026, 12, 28))
+        title, md = build_daily_digest(
+            leads,
+            new_keys={"k1", "k2", "k3"},
+            apps=apps,
+            health_summary=health,
+            today=date(2026, 12, 28),
+            site_url="https://seu-chenhao.github.io/transpo-job-desk/",
+        )
         self.assertIn("新增 3 / 实习 2", title)
+        self.assertIn("https://seu-chenhao.github.io/transpo-job-desk/", md)
         self.assertIn("苏交科", md)
         self.assertIn("滴滴", md)
         self.assertIn("南京地铁", md)
@@ -53,19 +61,29 @@ class TestDigestAndPush(unittest.TestCase):
 
         def fake_poster(url, payload):
             fake_calls.append((url, payload))
-            return 200, "ok"
+            return 200, '{"errcode":0,"errmsg":"ok"}'
+
+        def fake_getter(url):
+            return 200, {"errcode": 0, "access_token": "SECRET_ACCESS_TOKEN_999"}
 
         with patch.dict(os.environ, {
             "SERVERCHAN_SENDKEY": "SECRET_KEY_12345",
             "FEISHU_WEBHOOK": "https://open.feishu.cn/open-apis/bot/v2/hook/SECRET_HOOK",
+            "WECOM_CORP_ID": "SECRET_CORP",
+            "WECOM_CORP_SECRET": "SECRET_CORP_SEC",
+            "WECOM_AGENT_ID": "1000002",
         }, clear=True):
-            res = push_all("标题", "正文", poster=fake_poster)
-            self.assertEqual(len(res), 2)
+            res = push_all("标题", "**加粗** [链接](https://example.com)", poster=fake_poster, getter=fake_getter)
+            self.assertEqual(len(res), 3)
             self.assertTrue(all(r["ok"] for r in res))
             serialized = str(res)
-            self.assertNotIn("SECRET_KEY_12345", serialized)
-            self.assertNotIn("SECRET_HOOK", serialized)
-            self.assertEqual(len(fake_calls), 2)
+            for secret in ("SECRET_KEY_12345", "SECRET_HOOK", "SECRET_CORP", "SECRET_CORP_SEC", "SECRET_ACCESS_TOKEN_999"):
+                self.assertNotIn(secret, serialized)
+            self.assertEqual(len(fake_calls), 3)
+            wecom_call = next(c for c in fake_calls if "qyapi.weixin.qq.com" in c[0])
+            self.assertEqual(wecom_call[1]["msgtype"], "text")
+            self.assertEqual(wecom_call[1]["agentid"], 1000002)
+            self.assertIn("https://example.com", wecom_call[1]["text"]["content"])
 
 
 if __name__ == "__main__":

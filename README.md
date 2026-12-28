@@ -1,6 +1,8 @@
 # Transpo Job Desk · 交通求职工作台与每日推送雷达
 
-> 面向 **东南大学及全国交通运输规划与管理 / 交通工程研究生** 的开源、零依赖、本地优先求职工作台与 GitHub Actions 每日手机推送雷达。
+> 面向 **东南大学及全国交通运输规划与管理 / 交通工程研究生** 的开源、零依赖、本地优先求职工作台 + **在线网页版** + GitHub Actions 每日手机推送雷达。
+>
+> 🌐 **在线网页版（手机/电脑直接点开看）**：[https://seu-chenhao.github.io/transpo-job-desk/](https://seu-chenhao.github.io/transpo-job-desk/)（每日北京时间 08:30 自动更新，收藏与进度仅存本机浏览器 `localStorage`）
 
 - **双轨覆盖**：同时追踪 **规划设计 / 交投轨交 / 央国企** 与 **智慧交通 / 自动驾驶 / 出行平台 / 物流供应链 / 车企** 两条就业主线。
 - **实习优先**：默认高亮并前置 **日常实习 / 暑期实习**，同时兼容 **秋招 / 春招**。
@@ -59,16 +61,19 @@ python -m transpo_desk digest --out today.md
 
 ## 每日手机推送（GitHub Actions 零服务器部署）
 
-1. 将本项目发布或 Fork 到你的 GitHub 仓库。
+1. 将本项目发布或 Fork 到你的 GitHub 仓库（若要使用 GitHub Pages，在 **Settings → Pages** 将 Source 设为 **GitHub Actions**）。
 2. 打开仓库 **Settings → Secrets and variables → Actions → New repository secret**，按需添加**任意一个**推送渠道密钥（参考 `.env.example`）：
-   - `SERVERCHAN_SENDKEY`：[Server酱](https://sct.ftqq.com/) 微信直达推送（最省心）
+   - **企业微信自建应用（推荐，免费官方接口零封号、普通微信内「企业微信插件」直收）**：`WECOM_CORP_ID`、`WECOM_CORP_SECRET`、`WECOM_AGENT_ID`（可选 `WECOM_TO_USER`，默认 `@all`）
+   - `SERVERCHAN_SENDKEY`：[Server酱](https://sct.ftqq.com/) 微信直达推送（配置最简）
    - `PUSHPLUS_TOKEN`：[PushPlus](https://www.pushplus.plus/) 微信推送
    - `FEISHU_WEBHOOK`：飞书自定义群机器人 Webhook
    - `WECOM_WEBHOOK`：企业微信群机器人 Webhook
    - `DINGTALK_WEBHOOK`：钉钉群机器人 Webhook
    - `BARK_URL`：iOS Bark 推送地址
-3. 启用仓库的 **Actions** 页签。工作流 `.github/workflows/daily-radar.yml` 会在**每天北京时间 08:30**自动扫描公开招聘接口，只推送**当日新发现**的岗位，同时用 Actions Cache 仅持久化公开的 `state/leads/lifecycle.json` 和 `state/health.jsonl`（**绝对不含个人简历、投递记录或私密数据**）。
-4. 也可以在 Actions 页面手动点 **Run workflow** 立即测试（勾选 `always_full` 可在无新增时强制推送全量精选）。
+3. 启用仓库的 **Actions** 页签。工作流 `.github/workflows/daily-radar.yml` 会在**每天北京时间 08:30**自动扫描公开招聘接口、更新 **GitHub Pages 在线网页**，并只推送**当日新发现**的岗位，同时用 Actions Cache 仅持久化公开的 `state/leads/lifecycle.json` 和 `state/health.jsonl`（**绝对不含个人简历、投递记录或私密数据**）。
+4. 也可以在 Actions 页面手动点 **Run workflow** 立即更新网页并测试推送（勾选 `always_full` 可在无新增时强制推送全量精选）。
+
+> **关于 WorkBuddy / 微信 ClawBot 推送**：如果你本地已经在用 WorkBuddy 并绑定了 ClawBot，也可以在 WorkBuddy 中建一个定时任务，直接读取本项目的在线数据 `https://seu-chenhao.github.io/transpo-job-desk/data.json`（或运行本地 `python -m transpo_desk digest`）后通过 ClawBot 发到你的个人微信。切记不要把 `~/.workbuddy/settings.json` 中的 `botToken` 提交到 GitHub。
 
 ---
 

@@ -1,6 +1,7 @@
 # Personal & runtime data (never commit!)
 data/
 state/
+_site/
 notes/
 .env
 *.db

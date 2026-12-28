@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from datetime import date
+import os
 from typing import Any
 
-from transpo_desk.core.model import CAMPUS_KINDS, INTERN_KINDS, KIND_LABELS, TRACK_LABELS
+from transpo_desk.core.model import CAMPUS_KINDS, INTERN_KINDS, KIND_LABELS, TRACK_LABELS, safe_http_url
 
 
 def _format_lead_line(lead: dict[str, Any], idx: int) -> str:
@@ -30,12 +31,14 @@ def build_daily_digest(
     health_summary: list[dict[str, Any]] | None = None,
     profile: dict[str, Any] | None = None,
     today: date | None = None,
+    site_url: str = "",
 ) -> tuple[str, str]:
     """生成 (title, markdown_body)。"""
     ref_today = today or date.today()
     cfg = (profile or {}).get("digest") or {}
     max_intern = int(cfg.get("max_intern_per_track") or 15)
     max_campus = int(cfg.get("max_campus_total") or 12)
+    resolved_site_url = safe_http_url(site_url or os.environ.get("SITE_URL", ""))
 
     pool = [x for x in leads if new_keys is None or x.get("key") in new_keys]
     pool.sort(key=lambda x: int(x.get("score") or 0), reverse=True)
@@ -53,8 +56,10 @@ def build_daily_digest(
         f"# {title_str}",
         "",
         f"> {school} · 交通运输规划与管理双轨追踪 ｜ 今日新发现 **{len(pool)}** 条，其中实习 **{len(interns)}** 条、校招 **{len(campus)}** 条。",
-        "",
     ]
+    if resolved_site_url:
+        lines.append(f"> 🌐 在线完整榜单：[打开网页工作台]({resolved_site_url})")
+    lines.append("")
 
     # 1. 规划设计 / 央国企实习
     lines.append(f"## 1. 规划设计 / 央国企 · 实习（{len(plan_interns)}）")

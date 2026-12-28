@@ -2,7 +2,7 @@ name: Daily Transportation Job Radar
 
 on:
   schedule:
-    # 每日北京时间 08:30（UTC 00:30）自动扫描并推送新增实习/校招岗
+    # 每日北京时间 08:30（UTC 00:30）自动扫描、更新在线网页并推送新增实习/校招岗
     - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
@@ -13,11 +13,20 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,6 +48,11 @@ jobs:
 
       - name: Run scan and push daily digest
         env:
+          SITE_URL: https://seu-chenhao.github.io/transpo-job-desk/
+          WECOM_CORP_ID: ${{ secrets.WECOM_CORP_ID }}
+          WECOM_CORP_SECRET: ${{ secrets.WECOM_CORP_SECRET }}
+          WECOM_AGENT_ID: ${{ secrets.WECOM_AGENT_ID }}
+          WECOM_TO_USER: ${{ secrets.WECOM_TO_USER }}
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
@@ -51,6 +65,22 @@ jobs:
             EXTRA="--always-full"
           fi
           python3 -m transpo_desk scan --data-dir state --push --ci $EXTRA
+
+      - name: Build static online website
+        run: |
+          python3 -m transpo_desk build-site --data-dir state --out _site --site-url "https://seu-chenhao.github.io/transpo-job-desk/"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Save public dedup & health cache
         if: always()
